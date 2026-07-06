@@ -28,8 +28,140 @@
   background: var(--white);
 }
 
+.service-deep-dive {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.84fr) minmax(0, 1fr);
+  gap: clamp(22px, 3.4vw, 38px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.service-deep-dive.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.84fr);
+}
+
+.service-deep-dive.reverse .service-deep-media {
+  order: 2;
+}
+
+.service-deep-media {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--mist);
+}
+
+.service-deep-media img {
+  width: 100%;
+  aspect-ratio: 1.28 / 1;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.service-deep-dive:hover .service-deep-media img {
+  transform: scale(1.035);
+}
+
+.service-deep-copy h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.55rem, 2.25vw, 2.35rem);
+}
+
+.service-deep-copy p {
+  margin-bottom: 16px;
+}
+
+.service-check-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-check-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--steel);
+  font-weight: 750;
+}
+
+.service-check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lime-dark);
+  transform: translateY(-50%);
+}
+
+.service-layout > .sidebar {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  gap: 12px;
+}
+
+.service-layout > .sidebar.reveal-right {
+  opacity: 1;
+  transform: none;
+}
+
+.service-layout .sidebar-box {
+  padding: 16px;
+}
+
+.service-layout .sidebar-box h3 {
+  margin-bottom: 10px;
+  font-size: 1.02rem;
+}
+
+.service-layout .sidebar-box p {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.service-layout .sidebar-box .btn {
+  min-height: 44px;
+  padding-inline: 16px;
+  font-size: 0.9rem;
+}
+
+.service-layout .mini-list {
+  gap: 0;
+}
+
+.service-layout .mini-list a {
+  padding: 9px 0;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.service-layout .mini-list a svg {
+  width: 16px;
+  height: 16px;
+}
+
 @media (max-width: 680px) {
-  .included-list {
+  .included-list,
+  .service-deep-dive,
+  .service-deep-dive.reverse {
     grid-template-columns: 1fr;
+  }
+
+  .service-deep-dive.reverse .service-deep-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .service-layout > .sidebar {
+    position: static;
   }
 }

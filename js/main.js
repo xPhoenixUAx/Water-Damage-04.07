@@ -180,16 +180,52 @@ function initHeader() {
   window.addEventListener("scroll", syncHeader, { passive: true });
 
   const openMenu = () => {
+    if (!panel) return;
     panel?.classList.add("is-open");
+    panel?.setAttribute("aria-hidden", "false");
+    toggle?.setAttribute("aria-expanded", "true");
     document.body.classList.add("menu-open");
   };
   const closeMenu = () => {
+    if (!panel) return;
     panel?.classList.remove("is-open");
+    panel?.setAttribute("aria-hidden", "true");
+    toggle?.setAttribute("aria-expanded", "false");
     document.body.classList.remove("menu-open");
   };
 
-  toggle?.addEventListener("click", openMenu);
+  toggle?.setAttribute("type", "button");
+  toggle?.setAttribute("aria-expanded", "false");
+  panel?.setAttribute("aria-hidden", "true");
+
+  let pointerHandledToggle = false;
+
+  const handleToggle = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    panel?.classList.contains("is-open") ? closeMenu() : openMenu();
+  };
+
+  toggle?.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    pointerHandledToggle = true;
+    handleToggle(event);
+    window.setTimeout(() => {
+      pointerHandledToggle = false;
+    }, 350);
+  });
+  toggle?.addEventListener("click", (event) => {
+    if (pointerHandledToggle) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    handleToggle(event);
+  });
   close?.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel?.classList.contains("is-open")) closeMenu();
+  });
   panel?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 }
 
