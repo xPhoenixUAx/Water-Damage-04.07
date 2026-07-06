@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services | Rapid Restore Connect</title>
+  <meta name="description" content="Explore water damage help for extraction, drying, sewage cleanup, storm leaks, burst pipes, and repair.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;650;750;850;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bundle.css">
+  <link rel="stylesheet" href="css/pages/services.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header light">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="droplets"></i></span><span data-brand>Rapid Restore Connect</span></a>
+      <div class="nav-links">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="services.html">Services</a>
+        <a data-nav href="about.html">About</a>
+        <a data-nav href="contact.html">Contact</a>
+      </div>
+      <div class="header-actions">
+        <a class="header-email" data-email data-email-href href="mailto:support@rapidrestoreconnect.com">support@rapidrestoreconnect.com</a>
+        <a class="btn" data-phone-href href="tel:+18884100714"><i data-lucide="phone-call"></i><span data-phone>(888) 410-0714</span></a>
+        <button class="menu-toggle" data-menu-toggle aria-label="Open menu"><i data-lucide="menu"></i></button>
+      </div>
+    </nav>
+  </header>
+  <aside class="mobile-panel" data-mobile-panel>
+    <div class="mobile-panel-top"><a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="droplets"></i></span><span data-brand>Rapid Restore Connect</span></a><button class="icon-btn" data-menu-close aria-label="Close menu"><i data-lucide="x"></i></button></div>
+    <div class="mobile-links"><a data-nav href="index.html">Home</a><a data-nav href="services.html">Services</a><a data-nav href="about.html">About</a><a data-nav href="contact.html">Contact</a></div>
+    <div class="mobile-meta"><a data-email data-email-href href="mailto:support@rapidrestoreconnect.com">support@rapidrestoreconnect.com</a><a data-phone data-phone-href href="tel:+18884100714">(888) 410-0714</a></div>
+  </aside>
+
+  <main>
+    <section class="services-hero">
+      <div class="services-hero-media" data-parallax="6">
+        <img src="img/services/services-hero.webp" alt="Homeowner reviewing water damage notes at a table">
+      </div>
+      <div class="services-hero-content">
+        <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i data-lucide="chevron-right"></i>
+          <span>Services</span>
+        </nav>
+        <h1 class="reveal" data-delay="0.12">Services</h1>
+      </div>
+    </section>
+
+    <section class="section services-intro">
+      <div class="container directory-intro">
+        <div class="reveal-left">
+          <p class="eyebrow">Service guide</p>
+          <h2 class="section-title">Start with what is happening in the home.</h2>
+        </div>
+        <div class="reveal-right" data-delay="0.16">
+          <p class="section-copy">Water damage is easier to explain when you separate the immediate problem from the next step. Is water still standing? Are materials wet behind the surface? Is there sewage or odor? Are you ready for repairs after drying?</p>
+          <div class="notice">Use these categories to describe the situation clearly. Before hiring anyone, confirm license, insurance, scope, pricing, and timing directly.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding: 0 0 38px;">
+      <div class="container category-index reveal">
+        <a href="#emergency"><span>01</span> Emergency Removal</a>
+        <a href="#drying"><span>02</span> Drying & Moisture</a>
+        <a href="#sanitation"><span>03</span> Sanitation & Prevention</a>
+        <a href="#repair"><span>04</span> Repair & Recovery</a>
+      </div>
+    </section>
+
+    <section class="service-category section" id="emergency">
+      <div class="container category-layout">
+        <div class="category-copy reveal-left">
+          <p class="eyebrow">01 / Emergency removal</p>
+          <h2>When water is still present or spreading.</h2>
+          <p>Choose this when water is still visible, spreading, or sitting in carpet, flooring, a basement, or a lower-level room. The first priorities are usually source control, removal, and keeping the damage from moving farther.</p>
+          <div class="category-points">
+            <div><i data-lucide="waves"></i><span>Standing water, wet carpet, and saturated flooring.</span></div>
+            <div><i data-lucide="wrench"></i><span>Pipe breaks, supply line leaks, and fixture overflow cleanup.</span></div>
+            <div><i data-lucide="cloud-rain"></i><span>Stormwater intrusion, basement water, and threshold leaks.</span></div>
+          </div>
+          <div class="category-links">
+            <a href="water-extraction.html">Water Extraction <i data-lucide="arrow-up-right"></i></a>
+            <a href="burst-pipe.html">Burst Pipe Cleanup <i data-lucide="arrow-up-right"></i></a>
+            <a href="storm-flood.html">Storm & Flood Damage <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>
+        <div class="category-image reveal-right">
+          <img src="img/services/category-emergency.webp" alt="Emergency water removal from a flooded hallway">
+        </div>
+      </div>
+    </section>
+
+    <section class="service-category section muted-band" id="drying">
+      <div class="container category-layout reverse">
+        <div class="category-image reveal-left">
+          <img src="img/services/category-drying.webp" alt="Drying equipment and moisture documentation after water damage">
+        </div>
+        <div class="category-copy reveal-right">
+          <p class="eyebrow">02 / Drying & moisture</p>
+          <h2>When visible water is gone but materials may still be wet.</h2>
+          <p>Choose this when the obvious water is gone but the home still feels damp, smells musty, or has wet drywall, trim, subfloor, cabinets, insulation, or framing. Drying is about what water leaves behind.</p>
+          <div class="category-points">
+            <div><i data-lucide="fan"></i><span>Air movers and dehumidification planning.</span></div>
+            <div><i data-lucide="activity"></i><span>Moisture mapping, humidity checks, and monitoring.</span></div>
+            <div><i data-lucide="scan-line"></i><span>Hidden moisture behind baseboards, walls, and flooring.</span></div>
+          </div>
+          <div class="category-links">
+            <a href="structural-drying.html">Structural Drying <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-category section" id="sanitation">
+      <div class="container category-layout">
+        <div class="category-copy reveal-left">
+          <p class="eyebrow">03 / Sanitation & prevention</p>
+          <h2>When water quality, odor, or mold risk changes the response.</h2>
+          <p>Choose this when the water may be dirty, smelly, delayed, or tied to a drain backup. These situations often need a more careful conversation about cleaning, disposal, odor, containment, and mold risk.</p>
+          <div class="category-points">
+            <div><i data-lucide="shield-alert"></i><span>Sewage backups, drain overflows, and contamination concerns.</span></div>
+            <div><i data-lucide="spray-can"></i><span>Cleaning, disinfection, disposal, and odor control questions.</span></div>
+            <div><i data-lucide="microscope"></i><span>Mold-risk review when materials stayed wet too long.</span></div>
+          </div>
+          <div class="category-links">
+            <a href="sewage-cleanup.html">Sewage Backup Cleanup <i data-lucide="arrow-up-right"></i></a>
+            <a href="mold-prevention.html">Mold Prevention <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>
+        <div class="category-image reveal-right">
+          <img src="img/services/category-sanitation.webp" alt="Sanitation setup after water damage contamination">
+        </div>
+      </div>
+    </section>
+
+    <section class="service-category section muted-band" id="repair">
+      <div class="container category-layout reverse">
+        <div class="category-image reveal-left">
+          <img src="img/services/category-repair.webp" alt="Repair and reconstruction after water damage">
+        </div>
+        <div class="category-copy reveal-right">
+          <p class="eyebrow">04 / Repair & recovery</p>
+          <h2>When the home is dry enough to rebuild.</h2>
+          <p>Choose this when the wet work is handled and the home needs to be put back together: drywall, trim, flooring, paint, cabinets, baseboards, and finish details. Repairs should wait until moisture questions are settled.</p>
+          <div class="category-points">
+            <div><i data-lucide="hammer"></i><span>Drywall, baseboard, flooring, paint, and finish repairs.</span></div>
+            <div><i data-lucide="clipboard-check"></i><span>Scope clarity after mitigation and drying are complete.</span></div>
+            <div><i data-lucide="home"></i><span>Return-to-normal planning for damaged rooms.</span></div>
+          </div>
+          <div class="category-links">
+            <a href="repair-reconstruction.html">Repair & Reconstruction <i data-lucide="arrow-up-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container split">
+        <div class="reveal-left">
+          <p class="eyebrow">Before you choose</p>
+          <h2 class="section-title">Good questions protect you before work starts.</h2>
+        </div>
+        <div class="reveal-right">
+          <div class="verification-grid">
+            <div><span>License</span><p>Ask what license is required for the work and who will be performing it.</p></div>
+            <div><span>Insurance</span><p>Confirm coverage before anyone starts demolition, drying, cleaning, or repair work.</p></div>
+            <div><span>Scope</span><p>Get the work plan in writing, including what is not included.</p></div>
+            <div><span>Documentation</span><p>For drying and repair, ask how moisture readings and completion are documented.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html"><span class="brand-mark"><i data-lucide="droplets"></i></span><span data-brand>Rapid Restore Connect</span></a><p data-footer-text></p><p data-footer-company-line></p></div>
+        <div><h3 class="footer-title">Pages</h3><div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></div>
+        <div><h3 class="footer-title">Services</h3><div class="footer-links"><a href="water-extraction.html">Water Extraction</a><a href="storm-flood.html">Storm & Flood</a><a href="repair-reconstruction.html">Repair</a></div></div>
+        <div><h3 class="footer-title">Contact</h3><div class="footer-links"><a data-phone data-phone-href href="tel:+18884100714"></a><a data-email data-email-href href="mailto:support@rapidrestoreconnect.com"></a><a data-website data-website-href href="https://rapidrestoreconnect.com"></a></div></div>
+      </div>
+      <p class="disclaimer"><strong>Disclaimer:</strong> This site is a free service to assist homeowners in connecting with local service providers. All contractors/providers are independent and this site does not warrant or guarantee any work performed. It is the responsibility of the homeowner to verify that the hired contractor furnishes the necessary license and insurance required for the work being performed. All persons depicted in a photo or video are actors or models and not contractors listed on this site.</p>
+      <div class="footer-bottom"><span data-copyright></span><span><a href="privacy.html">Privacy Policy</a> / <a href="terms.html">Terms & Conditions</a> / <a href="cookie.html">Cookie Policy</a></span></div>
+    </div>
+  </footer>
+</body>
+</html>

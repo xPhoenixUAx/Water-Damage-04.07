@@ -1,0 +1,203 @@
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.contact-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: 24px;
+}
+
+.contact-card > svg {
+  width: 32px;
+  height: 32px;
+  color: var(--lime-dark);
+  stroke-width: 2.65;
+}
+
+.contact-card h3 {
+  margin-top: 18px;
+}
+
+.contact-card span {
+  color: var(--muted);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.confirm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.confirm-modal.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.confirm-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 21, 17, 0.68);
+  backdrop-filter: blur(10px);
+}
+
+.confirm-dialog {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: calc(100vh - 44px);
+  overflow: auto;
+  padding: clamp(28px, 5vw, 44px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+  transform: translateY(18px) scale(0.96);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.confirm-modal.is-open .confirm-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.confirm-dialog:focus {
+  outline: none;
+}
+
+.confirm-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--forest);
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.confirm-close:hover {
+  background: var(--lime);
+  transform: rotate(8deg);
+}
+
+.confirm-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(32, 55, 6, 0.2);
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--forest);
+  box-shadow: inset 0 -10px 18px rgba(16, 17, 19, 0.12), 0 18px 34px rgba(16, 17, 19, 0.16);
+}
+
+.confirm-icon::after {
+  content: "";
+  position: absolute;
+  inset: 10px 10px auto auto;
+  width: 17px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  transform: rotate(-22deg);
+}
+
+.confirm-icon svg {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  stroke-width: 3;
+}
+
+.confirm-dialog h2 {
+  max-width: 420px;
+  margin: 8px 0 14px;
+  color: var(--forest);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  line-height: 0.98;
+}
+
+.confirm-dialog p {
+  color: var(--muted);
+}
+
+.confirm-next {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.confirm-next span {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  color: var(--steel);
+  font-size: 0.95rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.confirm-next svg {
+  width: 20px;
+  height: 20px;
+  color: var(--forest);
+  stroke-width: 2.65;
+}
+
+@media (max-width: 900px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .confirm-modal {
+    padding: 14px;
+  }
+
+  .confirm-dialog {
+    max-height: calc(100vh - 28px);
+    padding: 28px 20px 22px;
+  }
+
+  .confirm-close {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .confirm-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
+  }
+}

@@ -1,0 +1,235 @@
+.about-hero .page-hero-media img {
+  object-position: center 42%;
+}
+
+.about-hero {
+  min-height: 42svh;
+}
+
+.about-hero .page-hero-content {
+  padding-bottom: 40px;
+}
+
+.about-role-header,
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.62fr);
+  gap: clamp(30px, 5vw, 72px);
+  align-items: end;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+.role-card {
+  min-height: 240px;
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.62);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: rgba(185, 207, 40, 0.68);
+}
+
+.role-card svg {
+  color: var(--lime-dark);
+}
+
+.role-card h3 {
+  margin: auto 0 0;
+  font-size: clamp(1.35rem, 1.8vw, 1.8rem);
+  line-height: 1.05;
+}
+
+.role-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(360px, 0.9fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+
+.about-stat-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.about-stat-row div {
+  padding: 22px;
+  background: var(--paper);
+}
+
+.about-stat-row strong {
+  display: block;
+  color: var(--forest);
+  font-size: clamp(2rem, 4vw, 3.7rem);
+  line-height: 1;
+}
+
+.about-stat-row span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.image-mosaic {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+
+.image-mosaic img {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.image-mosaic .mosaic-large {
+  grid-row: span 2;
+  min-height: 460px;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.principle-card {
+  min-height: 250px;
+  display: grid;
+  align-content: space-between;
+  padding: clamp(22px, 2.6vw, 34px);
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.principle-card:last-child {
+  border-right: 0;
+}
+
+.principle-card span {
+  color: var(--lime);
+  font-weight: 900;
+}
+
+.principle-card h3 {
+  margin: auto 0 12px;
+  font-size: clamp(1.3rem, 1.8vw, 1.8rem);
+  line-height: 1.05;
+}
+
+.principle-card p {
+  margin: 0;
+}
+
+.principle-card.accent {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.principle-card.accent span,
+.principle-card.accent p {
+  color: var(--ink);
+}
+
+.timeline {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 22px;
+  background: var(--white);
+}
+
+.timeline-item strong {
+  font-size: 1.18rem;
+  color: var(--forest);
+}
+
+.timeline-item p {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .about-role-header,
+  .visual-grid,
+  .story-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .role-grid,
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .principle-card:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .role-grid,
+  .principles-grid,
+  .about-stat-row,
+  .image-mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .role-card,
+  .principle-card {
+    min-height: 210px;
+  }
+
+  .principle-card,
+  .principle-card:nth-child(2n) {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .principle-card:last-child {
+    border-bottom: 0;
+  }
+
+  .image-mosaic .mosaic-large {
+    grid-row: auto;
+    min-height: 240px;
+  }
+
+  .image-mosaic img {
+    min-height: 210px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+}
