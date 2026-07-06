@@ -328,16 +328,23 @@
   .category-index a,
   .category-index a:nth-child(2n) {
     min-height: 92px;
-    padding: 22px 88px 20px 18px;
+    align-items: center;
+    padding: 18px 92px 18px 18px;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
 
   .category-index .category-print {
-    right: 16px;
-    bottom: 12px;
-    width: 64px;
-    height: 64px;
+    top: 50%;
+    right: 18px;
+    bottom: auto;
+    width: 58px;
+    height: 58px;
+    transform: translateY(-50%) rotate(-5deg);
+  }
+
+  .category-index a:hover .category-print {
+    transform: translateY(-50%) rotate(0deg) scale(1.04);
   }
 
   .category-index a:last-child {
@@ -349,14 +356,31 @@
   }
 
   .verification-grid div {
-    min-height: 132px;
-    padding: 22px 92px 22px 18px;
+    min-height: 104px;
+    padding: 16px 74px 16px 16px;
   }
 
   .verification-grid .verification-print {
-    right: 16px;
-    bottom: 14px;
-    width: 68px;
-    height: 68px;
+    top: 50%;
+    right: 14px;
+    bottom: auto;
+    width: 48px;
+    height: 48px;
+    opacity: 0.1;
+    transform: translateY(-50%) rotate(-5deg);
+  }
+
+  .verification-grid div:hover .verification-print {
+    transform: translateY(-50%) rotate(0deg) scale(1.04);
+  }
+
+  .verification-grid span {
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+  }
+
+  .verification-grid p {
+    font-size: 0.84rem;
+    line-height: 1.35;
   }
 }

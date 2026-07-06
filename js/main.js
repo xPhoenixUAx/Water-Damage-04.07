@@ -230,38 +230,42 @@ function initHeader() {
 }
 
 function initMotion() {
+  const isMobileMotion = window.matchMedia("(max-width: 720px), (pointer: coarse)").matches;
+
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 
     gsap.utils.toArray(".reveal, .reveal-left, .reveal-right").forEach((el) => {
-      const delay = Number(el.dataset.delay || 0);
+      const delay = isMobileMotion ? Math.min(Number(el.dataset.delay || 0), 0.08) : Number(el.dataset.delay || 0);
       gsap.to(el, {
         autoAlpha: 1,
         x: 0,
         y: 0,
-        duration: 1.15,
+        duration: isMobileMotion ? 0.45 : 1.15,
         delay,
-        ease: "power3.out",
+        ease: isMobileMotion ? "power1.out" : "power3.out",
         scrollTrigger: {
           trigger: el,
-          start: "top 82%",
+          start: isMobileMotion ? "top 92%" : "top 82%",
           once: true,
         },
       });
     });
 
-    gsap.utils.toArray("[data-parallax]").forEach((el) => {
-      gsap.to(el, {
-        yPercent: Number(el.dataset.parallax || 8),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el.closest("section") || el,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
+    if (!isMobileMotion) {
+      gsap.utils.toArray("[data-parallax]").forEach((el) => {
+        gsap.to(el, {
+          yPercent: Number(el.dataset.parallax || 8),
+          ease: "none",
+          scrollTrigger: {
+            trigger: el.closest("section") || el,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       });
-    });
+    }
   } else {
     document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach((el) => {
       el.style.opacity = 1;
@@ -269,7 +273,7 @@ function initMotion() {
     });
   }
 
-  if (window.Lenis) {
+  if (window.Lenis && !isMobileMotion) {
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
     const raf = (time) => {
       lenis.raf(time);
