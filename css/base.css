@@ -344,6 +344,12 @@ textarea {
   color: var(--white) !important;
 }
 
+.nav-dropdown-overview:hover,
+.nav-dropdown-overview:focus-visible {
+  background: var(--lime) !important;
+  color: var(--ink) !important;
+}
+
 .nav-dropdown-menu svg {
   width: 16px;
   height: 16px;
@@ -448,15 +454,20 @@ textarea {
   gap: 8px;
   max-height: 0;
   overflow: hidden;
-  padding-left: 16px;
-  border-left: 2px solid rgba(185, 207, 40, 0.5);
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
   opacity: 0;
-  transition: max-height 0.34s ease, opacity 0.24s ease, margin 0.24s ease;
+  transition: max-height 0.34s ease, opacity 0.24s ease, margin 0.24s ease, padding 0.24s ease;
+  backdrop-filter: blur(14px);
 }
 
 .mobile-services.is-open .mobile-services-panel {
   max-height: 520px;
   margin-top: 18px;
+  padding-block: 12px;
   opacity: 1;
 }
 
@@ -465,17 +476,26 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 0;
-  color: rgba(255, 255, 255, 0.78);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  color: var(--steel);
   font-size: clamp(1rem, 4.8vw, 1.55rem);
   font-weight: 850;
   line-height: 1.15;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-services-panel a:hover,
+.mobile-services-panel a:focus-visible {
+  background: rgba(185, 207, 40, 0.22);
+  color: var(--forest);
+  transform: translateX(2px);
 }
 
 .mobile-services-panel svg {
   width: 18px;
   height: 18px;
-  color: var(--lime);
+  color: currentColor;
   flex: 0 0 auto;
 }
 
@@ -736,7 +756,14 @@ textarea {
   border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
+.portfolio-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(26px, 3.6vw, 42px);
+}
+
 .portfolio-item {
+  position: relative;
   min-height: 318px;
   padding: clamp(22px, 3vw, 38px);
   border-right: 1px solid rgba(255, 255, 255, 0.38);
@@ -744,6 +771,17 @@ textarea {
   display: grid;
   align-content: space-between;
   overflow: hidden;
+  transform-origin: center;
+  transition: transform 0.36s ease, box-shadow 0.36s ease, border-color 0.36s ease, background-color 0.36s ease;
+  will-change: transform;
+}
+
+.portfolio-item:hover {
+  z-index: 2;
+  transform: scale(1.035);
+  border-color: rgba(185, 207, 40, 0.64);
+  background-color: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.26);
 }
 
 .portfolio-item:nth-child(3n) {
