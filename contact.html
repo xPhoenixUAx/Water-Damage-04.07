@@ -46,8 +46,9 @@
           <p class="section-copy">Include the source if known, which rooms are wet, whether water is still coming in, any odor or sewage concern, and how you prefer to be reached.</p>
           <div class="notice">Sending this form does not authorize work. Before hiring anyone, confirm license, insurance, scope, pricing, and timing directly.</div>
         </div>
-        <form class="form-shell reveal-right" data-lead-form>
+        <form class="form-shell reveal-right" data-lead-form action="contact-handler.php" method="post">
           <div class="form-grid">
+            <div class="field form-honey" aria-hidden="true"><label for="website-url">Website</label><input id="website-url" name="website_url" tabindex="-1" autocomplete="off"></div>
             <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" autocomplete="tel" required></div>
             <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email"></div>

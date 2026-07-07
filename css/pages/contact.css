@@ -26,6 +26,18 @@
   color: var(--muted);
 }
 
+.form-honey {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.success-message.is-error {
+  color: #8f1d1d;
+}
+
 body.modal-open {
   overflow: hidden;
 }

@@ -415,17 +415,97 @@ function initForms() {
       }
     });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const message = form.querySelector(".success-message");
+      const submitButton = form.querySelector('button[type="submit"]');
+      const action = form.getAttribute("action");
+      const method = form.getAttribute("method") || "POST";
+
       if (message) {
-        message.textContent = `Request submitted. ${siteConfig.company} received the details and will use the contact information provided for follow-up.`;
-        message.classList.add("is-visible");
+        message.textContent = "";
+        message.classList.remove("is-visible", "is-error");
       }
-      form.reset();
-      openModal();
+
+      submitButton?.setAttribute("disabled", "disabled");
+
+      try {
+        if (action) {
+          const response = await fetch(action, {
+            method,
+            body: new FormData(form),
+            headers: {
+              Accept: "application/json",
+              "X-Requested-With": "XMLHttpRequest",
+            },
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.success === false) {
+            throw new Error(data.message || "The request could not be sent right now.");
+          }
+        }
+
+        if (message) {
+          message.textContent = `Request submitted. ${siteConfig.company} received the details and will use the contact information provided for follow-up.`;
+          message.classList.add("is-visible");
+        }
+        form.reset();
+        openModal();
+      } catch (error) {
+        if (message) {
+          message.textContent = error.message || "The request could not be sent right now. Please call or email us directly.";
+          message.classList.add("is-visible", "is-error");
+        }
+      } finally {
+        submitButton?.removeAttribute("disabled");
+      }
     });
   });
+}
+
+function initCookieBanner() {
+  const storageKey = "rrc_cookie_choice";
+  let savedChoice = null;
+
+  try {
+    savedChoice = window.localStorage.getItem(storageKey);
+  } catch (error) {
+    savedChoice = null;
+  }
+
+  if (savedChoice || document.querySelector("[data-cookie-banner]")) return;
+
+  const banner = document.createElement("section");
+  banner.className = "cookie-banner";
+  banner.setAttribute("data-cookie-banner", "");
+  banner.setAttribute("aria-label", "Cookie notice");
+  banner.innerHTML = `
+    <div>
+      <strong>Cookie notice</strong>
+      <p>We use essential browser storage and may use analytics-style technologies to keep this site working, understand service page use, and improve water damage request routing.</p>
+      <a href="${pathPrefix()}cookie.html">Cookie Policy</a>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn ghost" type="button" data-cookie-choice="essential">Essential only</button>
+      <button class="btn" type="button" data-cookie-choice="accepted">Accept</button>
+    </div>`;
+
+  const saveChoice = (choice) => {
+    try {
+      window.localStorage.setItem(storageKey, choice);
+    } catch (error) {
+      document.cookie = `${storageKey}=${encodeURIComponent(choice)}; path=/; max-age=15552000; SameSite=Lax`;
+    }
+    banner.classList.remove("is-visible");
+    window.setTimeout(() => banner.remove(), 260);
+  };
+
+  banner.querySelectorAll("[data-cookie-choice]").forEach((button) => {
+    button.addEventListener("click", () => saveChoice(button.dataset.cookieChoice || "essential"));
+  });
+
+  document.body.appendChild(banner);
+  window.setTimeout(() => banner.classList.add("is-visible"), 80);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -440,5 +520,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initServiceFilter();
   initFloatingAction();
   initForms();
+  initCookieBanner();
   if (window.lucide) window.lucide.createIcons();
 });
