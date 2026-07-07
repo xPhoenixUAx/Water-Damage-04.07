@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rapid Restore Connect">
+  <defs>
+    <linearGradient id="tile" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d6ea3f"/>
+      <stop offset="0.55" stop-color="#b9cf28"/>
+      <stop offset="1" stop-color="#89a512"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#101113" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect x="6" y="6" width="52" height="52" rx="14" fill="url(#tile)" filter="url(#shadow)"/>
+  <path d="M43.7 19.5c3.7 5.4 6.2 9.4 7.4 12.1 1.2 2.8 1.2 5.9 0 9.3a15.2 15.2 0 0 1-19.6 8.9 14.7 14.7 0 0 1-8.1-7.5" fill="none" stroke="#101113" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.6 15.7c5.7 8.3 9.2 14.2 10.5 17.6 1.7 4.7-.5 10-5.1 12.3a13.5 13.5 0 0 1-16.6-3.6 11.1 11.1 0 0 1-1.4-11.7c1.4-3.4 5.6-9.1 12.6-17.1Z" fill="none" stroke="#101113" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M43.6 12.8h8.2" stroke="#eef8b8" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

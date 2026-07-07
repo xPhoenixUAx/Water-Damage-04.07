@@ -41,8 +41,19 @@ function setAttr(selector, attr, value) {
   });
 }
 
+function hydrateBrandLockups() {
+  document.querySelectorAll(".brand [data-brand]").forEach((node) => {
+    const [rapid = "Rapid", restore = "Restore", ...rest] = siteConfig.company.split(" ");
+    node.classList.add("brand-name");
+    node.innerHTML = `
+      <span class="brand-main"><span>${rapid}</span> <span>${restore}</span></span>
+      <span class="brand-sub">${rest.join(" ") || "Connect"}</span>`;
+  });
+}
+
 function hydrateConfig() {
   setText("[data-brand]", siteConfig.company);
+  hydrateBrandLockups();
   setText("[data-email]", siteConfig.email);
   setText("[data-website]", siteConfig.domain);
   setText("[data-phone]", siteConfig.phone);
